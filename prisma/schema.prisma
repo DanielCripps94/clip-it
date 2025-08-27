@@ -40,6 +40,25 @@ model Game {
   label     String   @unique
   imageUrl  String? 
   videos    Video[]
+  categories GameCategory[] @relation("GameToGameCategory")
 
   @@map("games")
+}
+
+model Category {
+  id    String  @id @default(cuid())
+  name  String  @unique
+  label String  @unique
+  gameCategories GameCategory[] @relation("CategoryToGameCategory")
+
+  @@map("categories")
+}
+
+model GameCategory {
+  gameId     String
+  categoryId String
+  game       Game      @relation(fields: [gameId], references: [id], name: "GameToGameCategory")
+  category   Category  @relation(fields: [categoryId], references: [id], name: "CategoryToGameCategory")
+
+  @@id([gameId, categoryId])
 }
